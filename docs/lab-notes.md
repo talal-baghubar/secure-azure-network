@@ -17,3 +17,9 @@
 - Refused vs timed out: refused means the packet arrived; timeout means something dropped it.
 - Both VMs deallocated at end of session.
 - Get-AzConsumptionBudget returned 422; verified the budget in the portal instead.
+
+## Day 3 (2026-12-22): Bastion and traffic tests
+- Added Allow-Bastion-SSH (110, TCP 22 from 168.63.129.16) to both NSGs.
+- Bastion Developer disconnected on both VMs. sshd debug log: Bastion closed the connection before sending its SSH greeting, so the fault was not the key or the VM. Cause not confirmed.
+- Workaround: Azure Run Command, so no extra inbound rules.
+- Tests: internet to web:80 OK; web to app:8080 OK; web to app:22 blocked; app has no public IP.
