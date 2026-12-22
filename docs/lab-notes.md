@@ -23,3 +23,8 @@
 - Bastion Developer disconnected on both VMs. sshd debug log: Bastion closed the connection before sending its SSH greeting, so the fault was not the key or the VM. Cause not confirmed.
 - Workaround: Azure Run Command, so no extra inbound rules.
 - Tests: internet to web:80 OK; web to app:8080 OK; web to app:22 blocked; app has no public IP.
+
+## Day 3: Phase 6, flow logs
+- VNet flow log fl-vnet-lab to a storage account, 7-day retention (NSG flow logs can no longer be created).
+- Logs showed allowed web traffic, denied SSH from the internet, and web to app:22 leaving one subnet but denied entering the other.
+- Internet scanners reached the public IP within minutes.
